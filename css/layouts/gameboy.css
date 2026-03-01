@@ -65,6 +65,7 @@
 }
 
 .gameboy__screen {
+  position: relative;
   flex: 1;
   min-height: 0;
   background: var(--gameboy-screen-bg);
@@ -73,13 +74,49 @@
   color: var(--gameboy-screen-fg);
 }
 
+.gameboy__screen-back {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.35rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.2rem;
+  background: rgba(26, 26, 26, 0.15);
+  color: var(--gameboy-screen-fg);
+  font-family: var(--font-game);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gameboy__screen-back:hover {
+  background: rgba(26, 26, 26, 0.25);
+}
+
+.gameboy__screen-back:active {
+  background: rgba(26, 26, 26, 0.35);
+}
+
+.gameboy__screen-back-icon {
+  line-height: 1;
+}
+
 .gameboy__screen-inner {
   width: 100%;
   height: 100%;
   overflow: auto;
   padding: var(--space-sm);
+  padding-top: 2.25rem;
   -webkit-overflow-scrolling: touch;
   color: var(--gameboy-screen-fg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gameboy-screen-fg) var(--gameboy-screen-mid);
 }
 
 .gameboy__screen-inner::-webkit-scrollbar {
@@ -88,6 +125,7 @@
 
 .gameboy__screen-inner::-webkit-scrollbar-track {
   background: var(--gameboy-screen-mid);
+  border-radius: 2px;
 }
 
 .gameboy__screen-inner::-webkit-scrollbar-thumb {

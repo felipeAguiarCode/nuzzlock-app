@@ -51,22 +51,21 @@
   flex-shrink: 0;
   display: flex;
   justify-content: center;
-  margin-top: var(--space-sm);
-  padding-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
 }
 
 .sidequests__roll-btn {
   padding: 0;
-  width: 100%;
-  max-width: 14rem;
+  width: 90%;
+  max-width: 90%;
 }
 
 .sidequests__roll-btn .btn-poketch-face {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-sm) var(--space-lg);
-  min-height: 2.25rem;
+  padding: 0.2rem var(--space-lg);
+  min-height: 1.5rem;
 }
 
 .sidequests__dice-icon {
@@ -219,7 +218,7 @@
   }
 
   .sidequests__roll-btn .btn-poketch-face {
-    padding: var(--space-sm) var(--space-xl);
-    min-height: 2.5rem;
+    padding: 0.25rem var(--space-xl);
+    min-height: 1.75rem;
   }
 }

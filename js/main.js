@@ -266,13 +266,18 @@ function randomPokemonId() {
 }
 
 function initCarousel() {
-  const list = document.querySelector("[data-carousel-track]");
-  if (!list) return;
-  const buttons = list.querySelectorAll("[data-app-card]");
-  buttons.forEach((btn) => {
-    const img = btn.querySelector("[data-carousel-sprite]");
-    if (img) img.src = `${CAROUSEL_SPRITE_BASE}${randomPokemonId()}.png`;
-  });
+  const carousel = document.querySelector("[data-carousel]");
+  if (!carousel) return;
+  const list = carousel.querySelector("[data-carousel-track]");
+  if (list) {
+    const buttons = list.querySelectorAll("[data-app-card]");
+    buttons.forEach((btn) => {
+      const img = btn.querySelector("[data-carousel-sprite]");
+      if (img) img.src = `${CAROUSEL_SPRITE_BASE}${randomPokemonId()}.png`;
+    });
+  }
+  const versionEl = carousel.querySelector("[data-carousel-version]");
+  if (versionEl) versionEl.textContent = splashConfig.version;
 }
 
 function handleCarouselCardClick(appName) {

@@ -69,10 +69,14 @@
           <span class="carousel__btn-label">Stopwatch</span>
         </button>
       </div>
+      <p class="carousel__version" data-carousel-version aria-hidden="true">v1.0.0 – vanilla</p>
     </div>
     <div class="gameboy__apps is-hidden" data-gameboy-apps>
     <div class="gameboy__screen-wrap">
       <div class="gameboy__screen" aria-label="Tela do Game Boy">
+        <button type="button" class="gameboy__screen-back" data-action="poketch-home" aria-label="Voltar à tela inicial">
+          <span class="gameboy__screen-back-icon" aria-hidden="true">&lt;</span>
+        </button>
         <div class="gameboy__screen-inner">
           <div class="poketch-app" data-app="run" aria-label="App Run">
             <section class="screen screen--home" data-screen="home" aria-label="Home screen">
@@ -150,7 +154,6 @@
                 </div>
                 <p class="sidequests__flavor">O professor pede ajuda na pesquisa: todos os Pokémon capturados devem ser depositados na <strong>box do PC</strong>.</p>
               </div>
-              <ul class="sidequests__list" role="list" data-sidequests-list></ul>
               <div class="sidequests__roll-row">
                 <button type="button" class="sidequests__roll-btn btn-poketch" data-action="sidequest-roll" aria-label="Sortear 3 side quests">
                   <span class="btn-poketch-face">
@@ -158,6 +161,7 @@
                   </span>
                 </button>
               </div>
+              <ul class="sidequests__list" role="list" data-sidequests-list></ul>
             </div>
           </div>
 
