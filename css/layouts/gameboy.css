@@ -20,6 +20,7 @@
   background: linear-gradient(180deg, var(--gameboy-body) 0%, var(--gameboy-body-tint) 100%);
   padding: var(--space-sm);
   border-radius: 0 0 1rem 1rem;
+  overflow: hidden;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     inset -1px 0 0 rgba(0, 0, 0, 0.06),
@@ -110,6 +111,7 @@
   justify-content: center;
   gap: 0;
   padding: var(--space-xs) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
   width: 100%;
   position: relative;
 }

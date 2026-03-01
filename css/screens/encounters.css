@@ -288,7 +288,7 @@
   border: 2px solid var(--modal-fg);
   background: #fff;
   font-family: var(--font-game);
-  font-size: 0.6rem;
+  font-size: 16px;
   color: var(--modal-fg);
   box-sizing: border-box;
 }
