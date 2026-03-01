@@ -1,0 +1,120 @@
+/* App Stopwatch – full screen, Snorlax sprite in black shadow */
+
+.stopwatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  gap: var(--space-md);
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* Sprite de fundo: sombra preta, centralizado, um pouco mais para cima */
+.stopwatch__sprite-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding-bottom: 15%;
+}
+
+.stopwatch__sprite {
+  width: 95%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  /* Silhueta preta ao estilo sombra */
+  filter: brightness(0);
+  opacity: 0.35;
+}
+
+/* Conteúdo sobreposto */
+.stopwatch__header {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 var(--app-header-margin-bottom) 0;
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stopwatch__title {
+  margin: 0;
+  font-family: var(--font-game);
+  font-size: var(--app-header-font-size);
+  color: var(--gameboy-screen-fg);
+  text-transform: uppercase;
+}
+
+.stopwatch__time {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-game);
+  font-size: 2.85rem;
+  color: var(--gameboy-screen-fg);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stopwatch__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  align-self: stretch;
+  max-height: 4.5rem;
+}
+
+.stopwatch__btn {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+@media (min-width: 480px) {
+  .stopwatch {
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+  }
+
+  .stopwatch__title {
+    font-size: var(--app-header-font-size);
+  }
+
+  .stopwatch__sprite {
+    max-width: 320px;
+    opacity: 0.4;
+  }
+
+  .stopwatch__time {
+    font-size: 3.6rem;
+    letter-spacing: 0.02em;
+  }
+
+  .stopwatch__actions {
+    max-height: 5rem;
+  }
+
+  .stopwatch__btn .btn-poketch-face {
+    font-size: 0.55rem;
+  }
+}

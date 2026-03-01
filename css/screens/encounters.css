@@ -1,0 +1,311 @@
+/* App Encounters – inspirado na tela retro (sprite, nome, divisória, número com −/+) */
+
+.poketch-app {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.poketch-app.is-hidden {
+  display: none !important;
+}
+
+.encounters {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md);
+  gap: var(--space-lg);
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.encounters__header {
+  margin: 0 0 var(--app-header-margin-bottom) 0;
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.encounters__title {
+  margin: 0;
+  font-family: var(--font-game);
+  font-size: var(--app-header-font-size);
+  color: var(--gameboy-screen-fg);
+  text-transform: uppercase;
+}
+
+/* —— Topo: sprite em moldura oval + nome —— */
+.encounters__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+}
+
+.encounters__sprite-frame {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--gameboy-screen-fg);
+  background: rgba(26, 26, 26, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.encounters__sprite {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.encounters__name {
+  margin: 0;
+  font-family: var(--font-game);
+  font-size: 0.75rem;
+  color: var(--gameboy-screen-fg);
+  text-transform: capitalize;
+  text-align: center;
+}
+
+/* —— Divisória grossa (estilo retro) —— */
+.encounters__divider {
+  width: 100%;
+  height: 4px;
+  background: var(--gameboy-screen-fg);
+  flex-shrink: 0;
+}
+
+/* —— Parte de baixo: # XXX com botões − e + —— */
+.encounters__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.encounters__nav-btn {
+  flex-shrink: 0;
+  padding: 0;
+  font-family: var(--font-game);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.encounters__nav-btn--square {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.encounters__nav-btn--prev .btn-poketch-face {
+  font-weight: bold;
+}
+
+.encounters__number-btn {
+  margin: 0;
+  min-width: 6ch;
+}
+
+.encounters__number {
+  font-family: var(--font-game);
+  font-size: 0.7rem;
+  color: #1A1A1A;
+  letter-spacing: 0.05em;
+  min-width: 4ch;
+}
+
+/* —— Contador 0000 + botões + e reset —— */
+.encounters__counter-frame {
+  border: 2px solid var(--gameboy-screen-mid);
+  background: rgba(26, 26, 26, 0.2);
+  padding: var(--space-sm) var(--space-md);
+  width: 100%;
+  max-width: 12rem;
+}
+
+.encounters__digits {
+  font-family: var(--font-game);
+  font-size: 0.9rem;
+  color: var(--gameboy-screen-fg);
+  text-align: center;
+  letter-spacing: 0.2em;
+  min-height: 1.5rem;
+}
+
+.encounters__reset-btn,
+.encounters__plus-btn {
+  display: flex;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+}
+
+.encounters__plus-btn .btn-poketch-face,
+.encounters__reset-btn .btn-poketch-face {
+  font-size: 1.5rem;
+}
+
+.encounters__counter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+@media (min-width: 480px) {
+  .encounters {
+    padding: var(--space-lg);
+    gap: var(--space-xl);
+  }
+
+  .encounters__sprite-frame {
+    width: 140px;
+    height: 140px;
+    border-width: 4px;
+  }
+
+  .encounters__sprite {
+    width: 112px;
+    height: 112px;
+  }
+
+  .encounters__name {
+    font-size: 0.85rem;
+  }
+
+  .encounters__divider {
+    height: 5px;
+  }
+
+  .encounters__nav-btn--square {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.4rem;
+  }
+
+  .encounters__number {
+    font-size: 0.8rem;
+  }
+
+  .encounters__counter-frame {
+    max-width: 14rem;
+    padding: var(--space-md);
+  }
+
+  .encounters__digits {
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+  }
+
+  .encounters__plus-btn,
+  .encounters__reset-btn {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .encounters__plus-btn .btn-poketch-face,
+  .encounters__reset-btn .btn-poketch-face {
+    font-size: 1.75rem;
+  }
+}
+
+/* —— Modal: número do Pokémon (paleta da tela) —— */
+.modal {
+  --modal-bg: #7AD4D0;
+  --modal-fg: #1A1A1A;
+  --modal-mid: #328883;
+}
+
+.modal.is-hidden {
+  display: none !important;
+}
+
+.modal:not(.is-hidden) {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  box-sizing: border-box;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 18rem;
+  padding: var(--space-md);
+  background: var(--modal-bg);
+  border: 2px solid var(--modal-fg);
+  font-family: var(--font-game);
+  color: var(--modal-fg);
+}
+
+.modal__title {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.6rem;
+  text-align: center;
+}
+
+.modal__hint {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.45rem;
+  opacity: 0.9;
+}
+
+.modal__input {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--modal-fg);
+  background: #fff;
+  font-family: var(--font-game);
+  font-size: 0.6rem;
+  color: var(--modal-fg);
+  box-sizing: border-box;
+}
+
+.modal__input:focus {
+  outline: 2px solid var(--modal-mid);
+  outline-offset: 2px;
+}
+
+.modal__actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+}
+
+.modal__btn {
+  padding: 0;
+  font-family: var(--font-game);
+  font-size: 0.5rem;
+}

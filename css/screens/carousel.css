@@ -1,0 +1,129 @@
+/* Home screen: stacked list of app buttons (sprite left, name right) */
+
+.gameboy__carousel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--gameboy-bezel);
+  border-radius: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: var(--space-md);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.gameboy__carousel.is-hidden {
+  display: none !important;
+}
+
+.carousel__list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--gameboy-screen-bg);
+  border-radius: 0.2rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel__list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.carousel__list::-webkit-scrollbar-track {
+  background: var(--gameboy-screen-mid);
+  border-radius: 2px;
+}
+
+.carousel__list::-webkit-scrollbar-thumb {
+  background: var(--gameboy-screen-fg);
+  border-radius: 2px;
+}
+
+/* Teal button: left = Pokémon shadow, right = screen name */
+.carousel__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid #1a1a1a;
+  border-radius: 0;
+  outline: none;
+  background: var(--gameboy-screen-bg);
+  box-shadow: 0 3px 0 0 var(--gameboy-screen-mid);
+  cursor: pointer;
+  font-family: var(--font-game);
+  font-size: 0.5rem;
+  color: var(--gameboy-screen-fg);
+  text-align: left;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.carousel__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 var(--gameboy-screen-mid);
+}
+
+.carousel__btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--gameboy-screen-mid);
+}
+
+.carousel__btn-sprite {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.carousel__btn-sprite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: brightness(0);
+  opacity: 0.4;
+}
+
+.carousel__btn-label {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
+@media (min-width: 480px) {
+  .carousel__list {
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .carousel__btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.55rem;
+  }
+
+  .carousel__btn-sprite {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+.gameboy__apps.is-hidden {
+  display: none !important;
+}
+
+.gameboy__apps {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

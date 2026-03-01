@@ -1,0 +1,225 @@
+/* App Daily Side Quest – Pikachu em sombra + checklist em acordeão */
+
+.sidequests {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--space-md);
+  gap: var(--space-md);
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.sidequests__professor-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+  margin-bottom: var(--space-xs);
+}
+
+.sidequests__sprite-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidequests__sprite {
+  width: 80px;
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
+  filter: brightness(0);
+  opacity: 0.25;
+}
+
+.sidequests__flavor {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-game);
+  font-size: 0.4rem;
+  color: var(--gameboy-screen-fg);
+  line-height: 1.5;
+}
+
+.sidequests__roll-row {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+
+.sidequests__roll-btn {
+  padding: 0;
+  width: 100%;
+  max-width: 14rem;
+}
+
+.sidequests__roll-btn .btn-poketch-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 2.25rem;
+}
+
+.sidequests__dice-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #1A1A1A;
+}
+
+.sidequests__header {
+  margin: 0 0 var(--space-xs) 0;
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidequests__title {
+  margin: 0;
+  font-family: var(--font-game);
+  font-size: var(--app-header-font-size);
+  color: var(--gameboy-screen-fg);
+  text-transform: uppercase;
+}
+
+.sidequests__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.sidequests__item {
+  flex-shrink: 0;
+  border: 2px solid var(--gameboy-screen-mid);
+  background: rgba(50, 136, 131, 0.2);
+}
+
+.sidequests__item--done {
+  opacity: 0.75;
+}
+
+.sidequests__item--done .sidequests__name {
+  text-decoration: line-through;
+}
+
+.sidequests__details {
+  width: 100%;
+}
+
+.sidequests__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-game);
+  font-size: 0.5rem;
+  color: var(--gameboy-screen-fg);
+  cursor: pointer;
+  list-style: none;
+  min-height: 2.5rem;
+  box-sizing: border-box;
+}
+
+.sidequests__summary::-webkit-details-marker {
+  display: none;
+}
+
+.sidequests__summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  color: var(--gameboy-screen-mid);
+}
+
+.sidequests__details[open] .sidequests__summary::after {
+  content: "−";
+}
+
+.sidequests__name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.sidequests__done {
+  flex-shrink: 0;
+  padding: 0;
+  min-width: 2.5rem;
+}
+
+.sidequests__done .btn-poketch-face {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.45rem;
+}
+
+.sidequests__item--done .sidequests__done .btn-poketch-face {
+  opacity: 0.8;
+}
+
+.sidequests__desc {
+  margin: 0;
+  padding: 0 var(--space-md) var(--space-md);
+  font-family: var(--font-game);
+  font-size: 0.45rem;
+  color: var(--gameboy-screen-fg);
+  line-height: 1.5;
+}
+
+@media (min-width: 480px) {
+  .sidequests {
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+  }
+
+  .sidequests__title {
+    font-size: var(--app-header-font-size);
+  }
+
+  .sidequests__summary {
+    font-size: 0.525rem;
+  }
+
+  .sidequests__desc {
+    font-size: 0.5rem;
+  }
+
+  .sidequests__sprite {
+    width: 96px;
+    max-height: 88px;
+    opacity: 0.28;
+  }
+
+  .sidequests__flavor {
+    font-size: 0.45rem;
+  }
+
+  .sidequests__dice-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .sidequests__roll-btn {
+    max-width: 16rem;
+  }
+
+  .sidequests__roll-btn .btn-poketch-face {
+    padding: var(--space-sm) var(--space-xl);
+    min-height: 2.5rem;
+  }
+}

@@ -1,0 +1,296 @@
+/* Game Boy – frame claro, dois botões vermelhos (como na imagem) */
+
+.gameboy {
+  --gameboy-body: #f2f5f8;
+  --gameboy-body-tint: #e8ecf0;
+  --gameboy-bezel: #1a1a1a;
+  /* Paleta da tela: teal */
+  --gameboy-screen-bg: #7AD4D0;
+  --gameboy-screen-fg: #1A1A1A;
+  --gameboy-screen-mid: #328883;
+  --gameboy-btn-red: #e53935;
+  --gameboy-btn-red-dark: #b71c1c;
+
+  width: 100%;
+  height: 100dvh;
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--gameboy-body) 0%, var(--gameboy-body-tint) 100%);
+  padding: var(--space-sm);
+  border-radius: 0 0 1rem 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 1px 0 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Moldura com faixas pretas laterais – centro esquerdo e direito em preto */
+.gameboy__screen-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--gameboy-bezel);
+  border-radius: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: var(--space-md);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.gameboy__screen-wrap::before,
+.gameboy__screen-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.2rem;
+  height: 40%;
+  min-height: 2rem;
+  background: #000;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.gameboy__screen-wrap::before {
+  left: 0.2rem;
+}
+
+.gameboy__screen-wrap::after {
+  right: 0.2rem;
+  left: auto;
+}
+
+.gameboy__screen {
+  flex: 1;
+  min-height: 0;
+  background: var(--gameboy-screen-bg);
+  border-radius: 0.2rem;
+  overflow: hidden;
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen-inner {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: var(--space-sm);
+  -webkit-overflow-scrolling: touch;
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen-inner::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gameboy__screen-inner::-webkit-scrollbar-track {
+  background: var(--gameboy-screen-mid);
+}
+
+.gameboy__screen-inner::-webkit-scrollbar-thumb {
+  background: var(--gameboy-screen-fg);
+  border-radius: 2px;
+}
+
+/* Botão START – layout (estilo e animação em .btn-poketch) */
+.screen__start-btn {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  margin: var(--space-md) auto;
+}
+
+/* Dois botões embaixo – estilo Pokétch (Platinum NDS) */
+.gameboy__pocketch-buttons {
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  padding: var(--space-xs) 0 0;
+  width: 100%;
+  position: relative;
+}
+
+.gameboy__pocketch-btn {
+  flex: 1;
+  min-height: 2.5rem;
+  max-width: 10rem;
+  padding: 0;
+  border: 2px solid #1a1a1a;
+  border-radius: 0;
+  /* Gradiente estilo Pokétch NDS: mais claro no topo, escuro embaixo, brilho sutil */
+  background: linear-gradient(
+    180deg,
+    #e85c50 0%,
+    #d84335 25%,
+    #c62828 60%,
+    #b71c1c 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  cursor: default;
+  appearance: none;
+}
+
+.gameboy__pocketch-btn:first-child {
+  border-right: none;
+  border-radius: 0 0 0 0.75rem;
+}
+
+.gameboy__pocketch-btn:last-child {
+  border-left: none;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.gameboy__pocketch-btn--home {
+  flex: 0;
+  min-width: 2.25rem;
+  max-width: 3rem;
+}
+
+.gameboy__pocketch-home-icon {
+  width: 1rem;
+  height: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  margin: 0 auto;
+}
+
+.gameboy__pocketch-divider {
+  width: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: #1a1a1a;
+  margin: 0 1px;
+}
+
+/* Run content grid inside screen */
+.l-run-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+/* Compact rule blocks inside Game Boy screen – paleta teal */
+.gameboy__screen .rule-block {
+  border-color: var(--gameboy-screen-mid);
+  background-color: rgba(50, 136, 131, 0.25);
+}
+
+.gameboy__screen .rule-block__details {
+  border-radius: 0;
+}
+
+.gameboy__screen .rule-block__header {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.525rem;
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .rule-block__icon-svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .rule-block__header::after {
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .rule-block__body {
+  padding: var(--space-xs) var(--space-sm) var(--space-sm);
+  border-color: var(--gameboy-screen-mid);
+}
+
+.gameboy__screen .rule-block__items {
+  gap: var(--space-xs);
+}
+
+.gameboy__screen .rule-block__item {
+  padding: var(--space-xs);
+  font-size: 0.525rem;
+  color: var(--gameboy-screen-fg);
+  background-color: transparent;
+  border-color: var(--gameboy-screen-mid);
+}
+
+.gameboy__screen .rule-block__list {
+  padding-left: var(--space-md);
+}
+
+.gameboy__screen .rule-block__list li {
+  margin-bottom: 0;
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .rule-block__list li::before {
+  color: var(--gameboy-screen-mid);
+}
+
+.gameboy__screen .rule-block--scoring .rule-block__row {
+  margin-bottom: 0;
+  font-size: 0.525rem;
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .rule-block--scoring .rule-block__label,
+.gameboy__screen .rule-block--scoring .rule-block__points {
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .screen__title,
+.gameboy__screen .run-meta,
+.gameboy__screen .screen__intro,
+.gameboy__screen p {
+  color: var(--gameboy-screen-fg);
+}
+
+.gameboy__screen .screen__subtitle {
+  color: var(--gameboy-screen-mid);
+}
+
+/* Tablet and up */
+@media (min-width: 480px) {
+  .gameboy__screen .rule-block__header {
+    font-size: 0.6rem;
+  }
+
+  .gameboy__screen .rule-block__item {
+    font-size: 0.6rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .gameboy {
+    max-width: 28rem;
+    margin: 0 auto;
+    height: min(100dvh, 42rem);
+    height: min(100vh, 42rem);
+    border-radius: 0 0 1.25rem 1.25rem;
+    padding: 1rem 1rem 1.25rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset -2px 0 0 rgba(0, 0, 0, 0.08),
+      inset 2px 0 0 rgba(0, 0, 0, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .gameboy__screen-wrap {
+    padding: 0.5rem 0.85rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.35rem;
+  }
+
+  .gameboy__screen-wrap::before {
+    left: 0.28rem;
+  }
+
+  .gameboy__screen-wrap::after {
+    right: 0.28rem;
+  }
+}

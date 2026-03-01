@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pokétch app</title>
+  <link rel="icon" href="public/fav.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layouts/gameboy.css">
+  <link rel="stylesheet" href="css/screens/home.css">
+  <link rel="stylesheet" href="css/screens/run.css">
+  <link rel="stylesheet" href="css/screens/encounters.css">
+  <link rel="stylesheet" href="css/screens/stopwatch.css">
+  <link rel="stylesheet" href="css/screens/sidequests.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/rule-block.css">
+  <link rel="stylesheet" href="css/screens/splash.css">
+  <link rel="stylesheet" href="css/screens/carousel.css">
+</head>
+<body>
+  <div class="splash" id="splash" aria-live="polite">
+    <div class="splash__half splash__half--top" aria-hidden="true"></div>
+    <div class="splash__half splash__half--bottom" aria-hidden="true"></div>
+    <div class="splash__content">
+      <div class="splash__device-icon" aria-hidden="true">
+        <svg class="splash__device-icon-svg" viewBox="0 0 64 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="60" height="84" rx="10" fill="#1A1A1A" stroke="#328883" stroke-width="1.5"/>
+          <rect x="8" y="6" width="48" height="32" rx="6" fill="#328883"/>
+          <rect x="12" y="10" width="40" height="24" rx="4" fill="#7AD4D0"/>
+          <circle cx="18" cy="14" r="1.5" fill="#7AD4D0"/>
+          <circle cx="46" cy="14" r="1.5" fill="#7AD4D0"/>
+          <rect x="8" y="42" width="48" height="40" rx="6" fill="#328883"/>
+          <rect x="12" y="46" width="40" height="20" rx="4" fill="#7AD4D0"/>
+          <rect x="21" y="64" width="6" height="14" rx="1" fill="#1A1A1A"/>
+          <rect x="17" y="68" width="14" height="6" rx="1" fill="#1A1A1A"/>
+          <circle cx="44" cy="66" r="2.5" fill="#1A1A1A"/>
+          <circle cx="48" cy="70" r="2.5" fill="#1A1A1A"/>
+          <circle cx="44" cy="74" r="2.5" fill="#1A1A1A"/>
+          <circle cx="40" cy="70" r="2.5" fill="#1A1A1A"/>
+        </svg>
+      </div>
+      <p class="splash__title">nuzzlock pokétch app</p>
+      <p class="splash__credit">created by <span class="splash__credit-name">Felipe Aguiar</span></p>
+      <p class="splash__version">v1.0.0 – vanilla</p>
+    </div>
+  </div>
+  <main class="gameboy" data-main>
+    <div class="gameboy__carousel" data-carousel aria-label="Choose an app">
+      <div class="carousel__list" data-carousel-track role="list">
+        <button type="button" class="carousel__btn" data-app-card="run" aria-label="Open Nuzzlock Generator">
+          <span class="carousel__btn-sprite"><img class="carousel__btn-sprite-img" data-carousel-sprite src="" alt="" width="48" height="48"></span>
+          <span class="carousel__btn-label">Nuzzlock Generator</span>
+        </button>
+        <button type="button" class="carousel__btn" data-app-card="encounters" aria-label="Open Shiny Encounters">
+          <span class="carousel__btn-sprite"><img class="carousel__btn-sprite-img" data-carousel-sprite src="" alt="" width="48" height="48"></span>
+          <span class="carousel__btn-label">Shiny Encounters</span>
+        </button>
+        <button type="button" class="carousel__btn" data-app-card="sidequests" aria-label="Open Professor Side Quest">
+          <span class="carousel__btn-sprite"><img class="carousel__btn-sprite-img" data-carousel-sprite src="" alt="" width="48" height="48"></span>
+          <span class="carousel__btn-label">Professor Side Quest</span>
+        </button>
+        <button type="button" class="carousel__btn" data-app-card="stopwatch" aria-label="Open Stopwatch">
+          <span class="carousel__btn-sprite"><img class="carousel__btn-sprite-img" data-carousel-sprite src="" alt="" width="48" height="48"></span>
+          <span class="carousel__btn-label">Stopwatch</span>
+        </button>
+      </div>
+    </div>
+    <div class="gameboy__apps is-hidden" data-gameboy-apps>
+    <div class="gameboy__screen-wrap">
+      <div class="gameboy__screen" aria-label="Tela do Game Boy">
+        <div class="gameboy__screen-inner">
+          <div class="poketch-app" data-app="run" aria-label="App Run">
+            <section class="screen screen--home" data-screen="home" aria-label="Home screen">
+              <header class="screen__header">
+                <h1 class="screen__title">Nuzzlock Generator</h1>
+              </header>
+              <button type="button" class="screen__start-btn btn-poketch" data-action="generate-run" aria-label="Generate new run">
+                <span class="btn-poketch-face">+ new run</span>
+              </button>
+              <div class="screen__empty-state">
+                <img class="screen__empty-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="" width="64" height="64">
+                <p class="screen__empty-text">Click &lsquo;+ new run&rsquo; above to generate your run.</p>
+              </div>
+            </section>
+
+            <section class="screen screen--run is-hidden" data-screen="run" aria-label="Generated run" aria-hidden="true">
+            <header class="screen__header">
+              <h2 class="screen__title">Nuzzlock Generator</h2>
+              <div class="run-meta" data-run-meta></div>
+            </header>
+            <button type="button" class="screen__start-btn btn-poketch" data-action="generate-run" aria-label="Gerar nova run">
+              <span class="btn-poketch-face">+ new run</span>
+            </button>
+              <article class="l-run-grid" data-run-content>
+                <section class="rule-block" data-section="identity"></section>
+                <section class="rule-block" data-section="capture"></section>
+                <section class="rule-block" data-section="battle"></section>
+                <section class="rule-block" data-section="progression"></section>
+                <section class="rule-block" data-section="consequence"></section>
+              </article>
+            </section>
+          </div>
+
+          <div class="poketch-app is-hidden" data-app="encounters" aria-label="App Encounters" aria-hidden="true">
+            <div class="encounters">
+              <header class="encounters__header">
+                <h2 class="encounters__title">Shiny Encounters</h2>
+              </header>
+              <div class="encounters__top">
+                <div class="encounters__sprite-frame">
+                  <img class="encounters__sprite" data-encounters-sprite src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1.png" alt="Pokémon #1" width="96" height="96">
+                </div>
+                <p class="encounters__name" data-encounters-name>—</p>
+              </div>
+              <div class="encounters__divider" aria-hidden="true"></div>
+              <div class="encounters__bottom">
+                <button type="button" class="encounters__nav-btn encounters__nav-btn--square encounters__nav-btn--prev btn-poketch" data-action="pokemon-prev" aria-label="Pokémon anterior"><span class="btn-poketch-face">−</span></button>
+                <button type="button" class="encounters__number-btn btn-poketch" data-action="encounters-open-number-modal" aria-label="Abrir para digitar número do Pokémon">
+                  <span class="btn-poketch-face"><span class="encounters__number" data-encounters-number># 001</span></span>
+                </button>
+                <button type="button" class="encounters__nav-btn encounters__nav-btn--square btn-poketch" data-action="pokemon-next" aria-label="Próximo Pokémon"><span class="btn-poketch-face">+</span></button>
+              </div>
+              <div class="encounters__counter-frame">
+                <div class="encounters__digits" data-encounters-digits aria-label="Contador">0000</div>
+              </div>
+              <div class="encounters__counter-actions">
+                <button type="button" class="encounters__plus-btn btn-poketch" data-action="encounters-increment" aria-label="Incrementar contador">
+                  <span class="btn-poketch-face">+</span>
+                </button>
+                <button type="button" class="encounters__reset-btn btn-poketch" data-action="encounters-open-reset-modal" aria-label="Zerar contador">
+                  <span class="btn-poketch-face">R</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="poketch-app is-hidden" data-app="sidequests" aria-label="App Side Quests" aria-hidden="true">
+            <div class="sidequests">
+              <header class="sidequests__header">
+                <h2 class="sidequests__title">Professor Side Quest</h2>
+              </header>
+              <div class="sidequests__professor-row">
+                <div class="sidequests__sprite-wrap" aria-hidden="true">
+                  <img class="sidequests__sprite" src="assets/imgs/oak.png" alt="">
+                </div>
+                <p class="sidequests__flavor">O professor pede ajuda na pesquisa: todos os Pokémon capturados devem ser depositados na <strong>box do PC</strong>.</p>
+              </div>
+              <ul class="sidequests__list" role="list" data-sidequests-list></ul>
+              <div class="sidequests__roll-row">
+                <button type="button" class="sidequests__roll-btn btn-poketch" data-action="sidequest-roll" aria-label="Sortear 3 side quests">
+                  <span class="btn-poketch-face">
+                    <svg class="sidequests__dice-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="1.5"/><circle cx="17" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="poketch-app is-hidden" data-app="stopwatch" aria-label="App Stopwatch" aria-hidden="true">
+            <div class="stopwatch">
+              <div class="stopwatch__sprite-wrap" aria-hidden="true">
+                <img class="stopwatch__sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/143.png" alt="">
+              </div>
+              <header class="stopwatch__header">
+                <h2 class="stopwatch__title">Stopwatch</h2>
+              </header>
+              <div class="stopwatch__time" data-stopwatch-display aria-live="polite">00:00</div>
+              <div class="stopwatch__actions">
+                <button type="button" class="stopwatch__btn btn-poketch" data-action="stopwatch-start" aria-label="Iniciar"><span class="btn-poketch-face">START</span></button>
+                <button type="button" class="stopwatch__btn btn-poketch" data-action="stopwatch-stop" aria-label="Parar"><span class="btn-poketch-face">STOP</span></button>
+                <button type="button" class="stopwatch__btn btn-poketch" data-action="stopwatch-reset" aria-label="Zerar"><span class="btn-poketch-face">RESET</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gameboy__pocketch-buttons" aria-hidden="true">
+      <button type="button" class="gameboy__pocketch-btn gameboy__pocketch-btn--home" data-action="poketch-home" aria-label="Voltar à tela inicial">
+        <svg class="gameboy__pocketch-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <span class="gameboy__pocketch-divider" aria-hidden="true"></span>
+      <button type="button" class="gameboy__pocketch-btn" data-action="poketch-prev" aria-label="App anterior"></button>
+      <span class="gameboy__pocketch-divider" aria-hidden="true"></span>
+      <button type="button" class="gameboy__pocketch-btn" data-action="poketch-next" aria-label="Próximo app"></button>
+    </div>
+    </div>
+  </main>
+  <div class="modal modal--encounters-reset is-hidden" id="encounters-reset-modal" role="dialog" aria-modal="true" aria-labelledby="encounters-reset-modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-action="encounters-close-reset-modal"></div>
+    <div class="modal__box">
+      <h2 class="modal__title" id="encounters-reset-modal-title">Zerar contador?</h2>
+      <p class="modal__hint">Quer mesmo resetar o contador de encounters?</p>
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--cancel btn-poketch" data-action="encounters-close-reset-modal"><span class="btn-poketch-face">Cancelar</span></button>
+        <button type="button" class="modal__btn modal__btn--ok btn-poketch" data-action="encounters-confirm-reset-modal"><span class="btn-poketch-face">Sim</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="modal modal--encounters-number is-hidden" id="encounters-number-modal" role="dialog" aria-modal="true" aria-labelledby="encounters-modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-action="encounters-close-number-modal"></div>
+    <div class="modal__box">
+      <h2 class="modal__title" id="encounters-modal-title">Número do Pokémon</h2>
+      <p class="modal__hint">Digite um número entre 1 e 1025</p>
+      <input type="number" class="modal__input" id="encounters-number-input" min="1" max="1025" value="1" aria-label="Número do Pokémon">
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--cancel btn-poketch" data-action="encounters-close-number-modal"><span class="btn-poketch-face">Cancelar</span></button>
+        <button type="button" class="modal__btn modal__btn--ok btn-poketch" data-action="encounters-submit-number-modal"><span class="btn-poketch-face">OK</span></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

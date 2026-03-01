@@ -1,0 +1,154 @@
+/* Splash screen – fundo preto, alto contraste, abertura cortando no meio */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #000;
+  --splash-fg: #ffffff;
+  --splash-fg-dim: #a0a0a0;
+}
+
+.splash__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50%;
+  background: #000;
+  transition: transform 0.55s cubic-bezier(0.33, 1, 0.2, 1);
+  z-index: 1;
+}
+
+.splash__half--top {
+  top: 0;
+}
+
+.splash__half--bottom {
+  bottom: 0;
+}
+
+/* Animação: tela corta no meio e abre */
+.splash--out .splash__half--top {
+  transform: translateY(-100%);
+}
+
+.splash--out .splash__half--bottom {
+  transform: translateY(100%);
+}
+
+.splash__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl, 2rem);
+  text-align: center;
+  opacity: 0;
+  animation: splash-content-in 0.7s ease-out 0.15s both;
+  transition: opacity 0.2s ease-out;
+}
+
+.splash--out .splash__content {
+  opacity: 0;
+}
+
+@keyframes splash-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.splash__device-icon {
+  width: 64px;
+  height: 88px;
+  animation: splash-pulse 1.4s ease-in-out infinite;
+}
+
+.splash__device-icon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 16px rgba(122, 212, 208, 0.2));
+}
+
+.splash__title {
+  margin: 0;
+  font-family: var(--font-game);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--splash-fg);
+  text-transform: lowercase;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+}
+
+.splash__credit {
+  margin: 0;
+  margin-top: 1.25rem;
+  font-family: var(--font-game);
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--splash-fg-dim);
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+}
+
+.splash__credit-name {
+  white-space: nowrap;
+  color: var(--splash-fg);
+}
+
+.splash__version {
+  margin: 0;
+  margin-top: var(--space-sm);
+  font-family: var(--font-game);
+  font-size: 8px;
+  line-height: 1.5;
+  color: var(--splash-fg-dim);
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+@keyframes splash-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@media (min-width: 480px) {
+  .splash__device-icon {
+    width: 76px;
+    height: 104px;
+  }
+
+  .splash__title {
+    font-size: 15px;
+    letter-spacing: 0.14em;
+  }
+
+  .splash__credit {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+  }
+
+  .splash__version {
+    font-size: 9px;
+  }
+}

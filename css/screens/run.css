@@ -1,0 +1,30 @@
+.screen--run {
+  width: 100%;
+  align-items: stretch;
+  text-align: left;
+}
+
+.screen--run .screen__header {
+  margin-bottom: var(--app-header-margin-bottom);
+  text-align: center;
+}
+
+.screen--run .screen__start-btn {
+  width: 90%;
+  max-width: 90%;
+}
+
+.screen--run .screen__title {
+  font-size: var(--app-header-font-size);
+  margin-bottom: var(--app-header-margin-bottom);
+  text-transform: uppercase;
+}
+
+.run-meta {
+  font-size: 0.525rem;
+  color: var(--color-bg-dark);
+}
+
+.screen--run .l-run-grid {
+  margin-top: var(--space-xs);
+}

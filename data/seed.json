@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "seedNames": ["ash", "red", "ace", "may", "oak", "elm", "iva", "lea", "rio", "max", "eva", "bro", "tia", "geo", "kai"],
+    "regions": ["kanto", "johto", "hoenn", "sinnoh", "unova", "kalos", "alola", "galar", "paldea"],
+    "difficultyLabel": "Iniciante Estratégico",
+    "games": [
+      "Pokémon FireRed",
+      "Pokémon LeafGreen",
+      "Pokémon Emerald",
+      "Pokémon Ruby",
+      "Pokémon Sapphire",
+      "Pokémon Diamond",
+      "Pokémon Pearl"
+    ]
+  },
+  "identity": [
+    {
+      "name": "Treinador em Formação",
+      "description": "Você ainda não é especialista. Está aprendendo a montar times equilibrados.",
+      "restrictions": ["Não pode repetir tipos no time final", "deve dispensar o starter no começo", "Não pode usar lendários"]
+    },
+    {
+      "name": "Aprendiz de Kanto",
+      "description": "Cada ginásio é uma lição. Foque em cobertura de tipos e gestão de recursos.",
+      "restrictions": ["Não pode repetir tipos no time final", "Starter obrigatório até o fim", "Sem lendários"]
+    },
+    {
+      "name": "Primeira Jornada",
+      "description": "Simples, direto e educativo. O objetivo é aprender balanceamento e planejamento.",
+      "restrictions": ["Não repetir tipos", "Manter o starter até o fim", "Não usar lendários"]
+    },
+    {
+      "name": "Desafiante Verde",
+      "description": "Foque em diversidade de tipos e em nunca deixar um slot vazio no time.",
+      "restrictions": ["Time com 6 tipos diferentes", "Starter no time final", "Sem lendários nem pseudo-lendários"]
+    },
+    {
+      "name": "Estrategista Iniciante",
+      "description": "Aprenda a valorizar cada captura e a planejar antes de cada ginásio.",
+      "restrictions": ["Não repetir tipos", "Starter obrigatório", "Máximo 1 Pokémon por tipo secundário"]
+    },
+    {
+      "name": "Colecionador de Medalhas",
+      "description": "Cada insígnia conta. Monte um time que evolua com você ao longo da jornada.",
+      "restrictions": ["Sem repetir tipos", "Starter até o fim", "Pelo menos 3 evoluções no time final"]
+    },
+    {
+      "name": "Guardião do Starter",
+      "description": "Seu primeiro Pokémon é seu âncora. Proteja-o e construa o time ao redor dele.",
+      "restrictions": ["Starter obrigatório e deve vencer pelo menos 1 batalha por ginásio", "Não repetir tipos", "Sem lendários"]
+    },
+    {
+      "name": "Modo Escola",
+      "description": "Regras claras, consequências leves. Ideal para quem está começando em Nuzlocke.",
+      "restrictions": ["Não repetir tipos no time", "Starter até o final", "Sem lendários"]
+    },
+    {
+      "name": "Futuro Elite 4",
+      "description": "Escolha um membro da Elite 4 e monte um time com os mesmos Pokémon.",
+      "restrictions": ["Somente permitido usar os mesmos pokemons do membro da Elite 4", "Starter deve ser dispensado quando o time for montado"]
+    },
+    {"name": "Wedlocke","description":"Cada par de Pokémon forma um \"casal\". Em batalha, só pode trocar entre os dois do par. Se um morrer, o parceiro fica sozinho.","restrictions":["Time em pares fixos","Só trocar dentro do par em batalha","Se um do par desmaiar, o outro não pode ser trocado por outro par"]},
+    {"name": "Soul Link","description":"Dois jogadores; cada captura é \"linkada\" entre as duas versões. Se um Pokémon desmaiar em um jogo, o linkado no outro também está morto.","restrictions":["Requer duas runs em paralelo","Capturas correspondentes entre jogadores","Morte em um = morte no outro"]},
+    {"name": "Egglocke","description":"Substitua cada captura permitida por um ovo recebido (de lista ou de outro jogo). Só pode usar Pokémon que nasceram desses ovos.","restrictions":["Não usar capturas normais do jogo","Cada \"slot\" de captura = um ovo","Sem saber o que vai nascer"]},
+    {"name": "Level Cap","description":"Nenhum Pokémon pode ultrapassar o nível do maior Pokémon do próximo líder de ginásio até derrotá-lo.","restrictions":["Respeitar level cap por ginásio","Se passar do cap, não pode usar até o próximo ginásio"]},
+    {"name": "Nuzlocke Clássico","description":"Apenas a primeira captura por área; se um Pokémon desmaiar, está morto e deve ser depositado ou liberado.","restrictions":["Primeira captura por rota/área","Desmaio = Pokémon perdido","Nickname em todos"]},
+    {"name": "Monotype Nuzlocke","description":"Nuzlocke normal, mas só pode usar Pokémon de um tipo escolhido (ou sorteado).","restrictions":["Apenas um tipo de Pokémon","Primeira captura por área do tipo escolhido","Desmaio = perdido"]},
+    {"name": "No Evolution","description":"Pokémon não podem evoluir. O time permanece na primeira forma (ou na que você travar).","restrictions":["Cancelar evolução sempre","Time só com estágios base ou primeira evolução", "se evoluir, deve ser liberado"]},
+    {"name": "Only First Stage","description":"Só pode usar Pokémon que ainda não evoluíram (estágio base). Evoluídos devem ser depositados.","restrictions":["Proibido usar Pokémon evoluídos","Se evoluir, deve depositar"]},
+    {"name": "No STAB","description":"Não pode usar golpes do mesmo tipo do Pokémon (Sem Same Type Attack Bonus). Cobertura e status apenas.","restrictions":["Nenhum golpe de mesmo tipo do Pokémon","Só ataques de tipo diferente"]},
+    {"name": "No Healing in Battle","description":"Não pode usar itens de cura (Poção, Full Restore etc.) em batalha. Revive também proibido.","restrictions":["Zero itens de cura em batalha","Cura só fora de combate"]},
+    {"name": "Limited Potions","description":"Pode usar no máximo um número fixo de poções por ginásio (ex.: 2). Contagem reseta após cada líder.","restrictions":["Máximo de poções por ginásio definido","Exceder = violação"]},
+    {"name": "No Poké Center","description":"Não pode curar no Centro Pokémon. Só itens e descanso em pousadas/eventos permitidos pelo jogo.","restrictions":["Proibido usar Centro Pokémon","Cura só com itens ou locais alternativos"]},
+    {"name": "Single Use TMs","description":"Cada TM só pode ser usada uma vez na run inteira. Escolha com cuidado em quem usar.","restrictions":["Cada TM uma vez só","Planejar uso por Pokémon"]},
+    {"name": "No TMs","description":"Não pode ensinar TMs. Apenas golpes aprendidos por nível ou tutor (se permitido).","restrictions":["Proibido usar TMs","Só level-up e tutores"]},
+    {"name": "No Held Items","description":"Pokémon não podem segurar itens. Sem Choice, Leftovers, Berry etc. em batalha.","restrictions":["Nenhum item segurado","Batalha só com stats base e golpes"]},
+    {"name": "Starter Lock","description":"O starter não pode ser trocado do time e deve participar de toda batalha de ginásio. Se desmaiar, run perdida.","restrictions":["Starter obrigatório em todo ginásio","Morte do starter = game over"]},
+    {"name": "Duolocke","description":"Duas capturas por área, mas você escolhe qual manter; o outro é \"liberado\" ou nunca usado.","restrictions":["Duas capturas por rota","Escolher uma e descartar a outra"]},
+    {"name": "Wonderlocke","description":"Cada captura permitida é trocada por Wonder Trade (ou equivalente). Só pode usar o que receber.","restrictions":["Trocar cada captura por Wonder Trade","Time = apenas recebidos"]},
+    {"name": "Cagelocke","description":"Cada captura vai para uma \"gaiola\" (time fixo por rota/box). Só pode usar o time da gaiola da área atual.","restrictions":["Times separados por área","Lutas em Ginário apenas com o time de pokemons da rota"]},
+    {"name": "Ordens da Chefia","description":"Time deve ser igual aos mesmos Pokémon do vilão principal do jogo.","restrictions":["Time deve igual os mesmos Pokémon do vião principal do jogo","Toda batalha até o fim"]},
+    {"name": "First Catch Only","description":"Em cada nova área, só a primeira batalha que resultar em captura conta. Falhou a captura = sem Pokémon da área.","restrictions":["Uma tentativa de captura por área","Falhou = zero Pokémon da área"]},
+    {"name": "No Legendaries / Mythicals","description":"Não pode capturar nem usar lendários ou míticos. Se capturar por engano, deve liberar.","restrictions":["Sem lendários nem míticos","Liberar se capturar"]},
+    {"name": "No Pseudo-Legendaries","description":"Dragonite, Tyranitar, Salamence, Garchomp, Metagross etc. proibidos. Só Pokémon \"comuns\".","restrictions":["Sem pseudo-lendários","Lista fixa de banidos"]},
+    {"name": "No Duplicate Species","description":"Não pode ter dois Pokémon da mesma espécie (ou mesma linha evolutiva, conforme regra).","restrictions":["Uma espécie por time/run","Sem repetir família evolutiva"]},
+    {"name": "No Status Healing","description":"Não pode curar status (paralisia, veneno etc.) com itens fora de batalha em certas regras; ou só em Centro.","restrictions":["Status curados só em Centro ou nunca com itens"]},
+    {"name": "Gift Only","description":"Só pode usar Pokémon recebidos como presente (starter, ovos, presentes de NPC). Sem capturas selvagens.","restrictions":["Zero capturas selvagens","Apenas presentes do jogo"]},
+    {"name": "Colorlocke","description":"Defina uma cor e só pode capturar Pokémon que tenha essa cor no sprite.","restrictions":["Cor do Pokémon define se pode capturar na área"]},
+    {"name": "No Super Effective","description":"Não pode usar golpes super efetivos. Só neutro ou não efetivo.","restrictions":["Proibido golpes super efetivos","Dano neutro ou fraco apenas"]},
+    {"name": "One Type Move Only","description":"Cada Pokémon só pode usar golpes de um único tipo (escolhido ou sorteado por Pokémon).","restrictions":["Um tipo de golpe por Pokémon","Sem cobertura de outro tipo"]},
+    {"name": "Nuzlocke + Set + No Items","description":"Combo: primeira captura por área, desmaio = morto, Set mode, sem itens em batalha.","restrictions":["Nuzlocke + Set + sem itens em batalha"]},
+    {"name": "Hardcore Nuzlocke","description":"Nuzlocke com level cap, Set mode e sem itens em batalha. Padrão de dificuldade alta.","restrictions":["Level cap","Set","Sem itens em batalha","Primeira captura por área","Desmaio = morto"]},
+    {"name": "Inverse Battle Only","description":"Só pode jogar em modo inverso (tipos invertidos) onde disponível; senão, simular mentalmente.","restrictions":["Efetividade invertida","Fogo forte contra água etc."]},
+    {"name": "No PP Healing","description":"Não pode restaurar PP fora de batalha (ou só em Centro). Golpes limitados por PP total.","restrictions":["Sem Ether/Elixir ou só no Centro","Gerenciar PP da run"]},
+    {"name": "Full Team Required","description":"Deve ter sempre 6 Pokémon no time a partir do momento que for possível. Slot vazio = violação.","restrictions":["Sempre 6 Pokémon quando possível","Nenhum slot vazio"]},
+    {"name": "No Repeat Balls","description":"Não pode usar a mesma espécie que já tem (ou já teve e perdeu) na run.","restrictions":["Cada espécie só uma vez na run","Repetir espécie = não pode usar"]},
+    {"name": "Shiny Only","description":"Só pode usar Pokémon shiny. Capturas normais são liberadas ou ignoradas.","restrictions":["Apenas shinies no time","Extremamente difícil"]},
+    {"name": "No Healing Items at All","description":"Não pode usar nenhum item de cura (nem fora de batalha). Só Centro Pokémon.","restrictions":["Zero poções, zero revive","Cura só no Centro"]},
+    {"name": "Gym Order Lock","description":"Deve derrotar os líderes em ordem de nível (1º ao 8º) sem pular.","restrictions":["Ordem fixa dos ginásios","Não pular líderes"]},
+    {"name": "No Escape / No Run","description":"Não pode fugir de nenhuma batalha. Inclui selvagens.","restrictions":["Nunca fugir","Toda batalha até o fim"]},
+    {"name": "Solo Run","description":"Apenas um Pokémon na run (geralmente o starter). Nenhuma outra captura pode ser usada.","restrictions":["Um único Pokémon no time","Sem outras capturas no time"]},
+    {"name": "Duo Run","description":"Apenas dois Pokémon na run. Todas as batalhas com esses dois.","restrictions":["Time de exatamente 2 Pokémon","Restante das capturas não usadas"]},
+    {"name": "No Evolution Until Gym","description":"Pokémon só podem evoluir após derrotar o próximo ginásio. Antes disso, cancelar evolução.","restrictions":["Evolução só após ginásio correspondente"]},
+    {"name": "Trade Lock","description":"Cada captura deve ser trocada por outro jogo (ou por um amigo) antes de usar. Recebe algo aleatório.","restrictions":["Toda captura é trocada","Usar só o que receber na troca"]},
+    {"name": "No STAB + Set","description":"Sem golpes do mesmo tipo do Pokémon e modo Set. Dificuldade extra.","restrictions":["No STAB","Set mode"]},
+    {"name": "Roll the Dice","description":"Antes de cada ginásio, um dado define uma regra extra (ex.: só 4 Pokémon, sem itens, tipo proibido).","restrictions":["Regra extra sorteada por ginásio","Cumprir a regra do dado"]},
+    {"name": "Mystery Run","description":"Outra pessoa (ou gerador) escolhe suas regras e você só descobre ao longo da run.","restrictions":["Regras reveladas progressivamente","Sem saber todas as restrições no início"]},
+    {"name": "Budget Run","description":"Pode comprar no máximo X itens por loja ou por cidade. Sem estocar 99 de tudo.","restrictions":["Limite de compra por loja/cidade","Recursos limitados"]},
+    {"name": "No X Items","description":"Não pode usar itens de stat em batalha (X Attack, X Defense, Dire Hit etc.).","restrictions":["Proibido X Attack, X Defense e similares"]},
+    {"name": "Status Lock","description":"Se um Pokémon ficar com status (queimado, envenenado etc.), não pode curar com item; só no Centro ou batalha.","restrictions":["Status só curados no Centro ou em batalha"]},
+    {"name": "One Ball Per Pokémon","description":"Cada captura só pode usar uma Poké Ball (a primeira jogada). Se falhar, sem esse Pokémon da área.","restrictions":["Uma bola por tentativa de captura","Falhou = sem o Pokémon"]}
+  ],
+  "identityExtras": [
+    "A cada ginásio derrotado você deve descartar o time e montar outro",
+    "Quantidade de Pokémon deve ser igual ao nível de insígnias",
+    "Não pode usar o mesmo Pokémon em dois ginásios seguidos",
+    "Após cada ginásio, um Pokémon do time deve ser trocado por um da reserva",
+    "Máximo de 3 Pokémon do mesmo tipo na run inteira",
+    "Não pode comprar itens em lojas; só usar o que achar no chão ou ganhar",
+    "Proibido usar itens de status (Antídoto, Despertar etc.) fora de batalha",
+    "Só pode curar no Centro Pokémon uma vez por cidade/rota",
+    "Cada Pokémon pode desmaiar no máximo 2 vezes; no 3º desmaio está morto",
+    "Não pode ter mais de dois Pokémon do mesmo tipo no time ao mesmo tempo",
+    "Starter não pode ser trocado até o 3º ginásio",
+    "Deve nomear todo Pokémon com tema (cores, comida, etc.)",
+    "Proibido fugir de batalhas selvagens",
+    "Só pode capturar Pokémon com a primeira bola jogada em cada área",
+    "Não pode usar movimentos de tipo Normal",
+    "Após cada desmaio, pokemon deve ser liberado",
+    "Não pode repetir o mesmo movimento duas vezes em sequência",
+    "Só pode usar itens encontrados; comprados proibidos",
+    "Pokémon que desmaiar em ginásio fica 2 ginásios fora",
+    "Máximo 2 itens de cura por batalha de ginásio",
+    "Starter só pode lutar em ginásios",
+    "Proibido usar Pokémon com mais de uma evolução na linha",
+    "Só pode ter um Pokémon de cada cor (escolhida por sprite/categoria)",
+    "Não pode usar movimentos de prioridade (Quick Attack, Aqua Jet, etc.)",
+    "Só pode capturar Pokémon de nível par (ou ímpar, sorteado)",
+    "Proibido trocar Pokémon em batalha; só quando desmaia",
+    "Cada Pokémon só pode usar 3 movimentos diferentes por batalha",
+    "Só pode usar Pokémon capturados em rotas ímpares (1, 3, 5…)",
+    "Proibido usar Revive em qualquer momento",
+    "Time deve incluir pelo menos um Pokémon de tipo Veneno e um de tipo Fada",
+    "Não pode curar status de sono fora de batalha",
+    "Após 5 vitórias seguidas com o mesmo Pokémon, deve colocá-lo na reserva",
+    "Só pode ter um Pokémon por tipo primário no time",
+    "Não pode usar movimentos com poder base acima de 80",
+    "Deve trocar o Pokémon mais forte do time após cada ginásio",
+    "Proibido usar X Attack, X Defense e itens de stat em batalha",
+    "Cada área: só pode usar a primeira captura que for do tipo que ainda não tem",
+    "Não pode ter dois Pokémon com o mesmo tipo secundário",
+    "Starter não pode ser o de maior nível do time após o 4º ginásio",
+    "Só pode usar uma poção por batalha de ginásio",
+    "Time com 6 Pokémon; nenhum pode ser do mesmo tipo que outro"
+  ],
+  "capture": {
+    "perRoute": [1, 2, 3, 4, 5],
+    "useUntilNextGym": [1, 2, 3],
+    "canSubstitute": [true, false]
+  },
+  "battle": {
+    "itemsAllowed": [true, false],
+    "itemsMaxPerBattle": [1, 2, 3, 5],
+    "reviveAllowed": [false],
+    "levelCap": [true, false]
+  },
+  "progression": [
+    { "gym": 1, "text": "Escolha 1 Pokémon para virar \"parceiro fixo\" (não pode remover)" },
+    { "gym": 2, "text": "Escolha um Pokémon para não usar no próximo ginásio" },
+    { "gym": 3, "text": "Escolha um Pokémon para aprender um golpe diferente do padrão" },
+    { "gym": 4, "text": "Deve trocar pelo menos um membro do time antes do próximo ginásio" },
+    { "gym": 5, "text": "Deve adicionar um Pokémon novo ao time" },
+    { "gym": 6, "text": "Só pode usar 5 Pokémon na próxima batalha" },
+    { "gym": 7, "text": "Só pode usar 5 Pokémon na próxima batalha" },
+    { "gym": 8, "text": "Escolha um \"capitão\" que deve entrar primeiro na próxima batalha importante" },
+    { "gym": 1, "text": "Nomeie um Pokémon \"parceiro\" e não o troque até o 4º ginásio" },
+    { "gym": 2, "text": "Use apenas 4 Pokémon no próximo ginásio" },
+    { "gym": 3, "text": "Um Pokémon do time deve aprender um golpe de tipo que ainda não tem" },
+    { "gym": 4, "text": "Adicione exatamente um Pokémon capturado na rota mais recente ao time" },
+    { "gym": 5, "text": "Escolha um Pokémon para ser \"reserva\" e não usá-lo no próximo ginásio" },
+    { "gym": 6, "text": "O Pokémon mais fraco do time (por nível) deve participar da próxima batalha" },
+    { "gym": 7, "text": "Nenhum Pokémon pode repetir a mesma posição na batalha do próximo ginásio" },
+    { "gym": 8, "text": "Defina uma \"ordem de entrada\" e respeite na próxima batalha importante" }
+  ],
+  "consequence": [
+    {
+      "singleFaint": "Se Pokémon desmaiar → nada acontece",
+      "faintRule": "Se desmaiar 3 vezes → deve ficar 1 ginásio fora do time"
+    },
+    {
+      "singleFaint": "Primeiro desmaio → aviso. Segundo desmaio do mesmo Pokémon → fica 1 batalha fora.",
+      "faintRule": "Se desmaiar 3 vezes → deve ficar 1 ginásio fora do time"
+    },
+    {
+      "singleFaint": "Cada desmaio → o Pokémon fica 1 batalha fora.",
+      "faintRule": "Após 3 desmaios no total (qualquer Pokémon) → um deles fica 1 ginásio fora."
+    },
+    {
+      "singleFaint": "Desmaio único: sem consequência.",
+      "faintRule": "2 desmaios do mesmo Pokémon → fica 2 batalhas fora. 3 desmaios → 1 ginásio fora."
+    },
+    {
+      "singleFaint": "Nada acontece no primeiro desmaio.",
+      "faintRule": "A partir do 2º desmaio do mesmo Pokémon → fica 1 ginásio fora."
+    }
+  ],
+  "sideQuests": [
+    { "name": "O álbum do Professor", "description": "Capture pelo menos um Pokémon de tipo diferente em rotas distintas e deposite na box Pesquisa. Vale evoluções e formas alternativas." },
+    { "name": "Raios de sol para o laboratório", "description": "Capture Pokémon cujo sprite seja predominantemente amarelo e deposite na box Pesquisa até completar 3." },
+    { "name": "Gotas do oceano", "description": "Capture Pokémon de cor azul (pelo sprite) e deposite na box Pesquisa. Mínimo 2." },
+    { "name": "Chamas para o laboratório", "description": "Capture um Pokémon de tipo Fogo em qualquer rota e deposite na box Pesquisa." },
+    { "name": "Uma onda de dados", "description": "Capture um Pokémon de tipo Água e deposite na box Pesquisa." },
+    { "name": "Verde que te quero verde", "description": "Capture um Pokémon de tipo Grama e deposite na box Pesquisa." },
+    { "name": "O choque do sucesso", "description": "Capture um Pokémon de tipo Elétrico e deposite na box Pesquisa." },
+    { "name": "Emprestado por uma batalha", "description": "Escolha um Pokémon do time e deposite-o na box Pesquisa. Só pode voltar ao time após derrotar o próximo ginásio." },
+    { "name": "O terceiro viaja longe", "description": "O Pokémon na 3ª posição do time deve ficar na box Pesquisa durante os próximos 2 ginásios." },
+    { "name": "Duas asas, uma pesquisa", "description": "Capture dois Pokémon de tipo Inseto em rotas diferentes e deposite na box Pesquisa." },
+    { "name": "A folha que faltava", "description": "Capture um Pokémon de cor verde (pelo sprite) e deposite na box Pesquisa." },
+    { "name": "Rubi para o Professor", "description": "Capture um Pokémon de cor vermelha e deposite na box Pesquisa." },
+    { "name": "Uma dose (controlada) de veneno", "description": "Capture um Pokémon de tipo Veneno e deposite na box Pesquisa." },
+    { "name": "O primeiro descansa um pouco", "description": "Deposite o starter na box Pesquisa até derrotar o próximo ginásio. Depois pode recolocá-lo no time." },
+    { "name": "O ordinário extraordinário", "description": "Capture um Pokémon de tipo Normal e deposite na box Pesquisa." },
+    { "name": "Uma sombra no PC", "description": "Capture um Pokémon de tipo Sombrio e deposite na box Pesquisa." },
+    { "name": "Terra e caramelo", "description": "Capture um Pokémon de cor marrom (pelo sprite) e deposite na box Pesquisa." },
+    { "name": "A longa espera do campeão", "description": "O primeiro Pokémon do time fica na box Pesquisa e só pode voltar após o 4º ginásio." },
+    { "name": "Três cantos do mundo", "description": "Capture 3 Pokémon de tipos distintos em qualquer rota e deposite todos na box Pesquisa." },
+    { "name": "Raízes e pedras", "description": "Capture um Pokémon de tipo Terra e deposite na box Pesquisa." },
+    { "name": "Asas para o Professor", "description": "Capture um Pokémon de tipo Voador e deposite na box Pesquisa." },
+    { "name": "Lavanda e mistério", "description": "Capture um Pokémon de cor roxa e deposite na box Pesquisa." },
+    { "name": "Pedra sobre pedra", "description": "Capture um Pokémon de tipo Pedra e deposite na box Pesquisa." },
+    { "name": "Dupla em missão", "description": "Escolha 2 Pokémon do time e deposite na box Pesquisa. Podem voltar após o próximo ginásio." },
+    { "name": "O casal que faltava", "description": "Escolha uma espécie que você ainda não tenha nas duas formas. Capture um macho e uma fêmea e deposite na box do PC." },
+    { "name": "Pai e filho (evolutivo)", "description": "Deposite na box do PC um Pokémon e sua evolução (ex.: Pikachu + Raichu). Podem ser os que você já tem ou capturar/evoluir para completar." },
+    { "name": "O starter em férias de pesquisa", "description": "O starter vai para a box do PC e deve ficar fora do time até você chegar à próxima cidade. Depois pode recolocá-lo." },
+    { "name": "O brilho raro", "description": "Capture qualquer Pokémon shiny e deposite na box do PC. Se já tiver um shiny na run, pode depositar esse." },
+    { "name": "O tesouro das águas", "description": "A pesquisa precisa de um shiny de tipo Água. Capture um e deposite na box do PC." },
+    { "name": "A folha dourada", "description": "O professor quer um shiny de tipo Grama para estudo. Capture e deposite na box do PC." },
+    { "name": "A primeira estrela cadente", "description": "O primeiro shiny que você encontrar na run deve ser depositado na box do PC para a pesquisa." },
+    { "name": "O que a vara trouxer", "description": "Capture um Pokémon usando apenas a vara de pesca (em qualquer corpo d'água) e deposite na box do PC." },
+    { "name": "O peixe de ouro", "description": "Capture um Pokémon shiny pescando. Use a vara até encontrar um shiny e deposite-o na box do PC." }
+  ]
+}

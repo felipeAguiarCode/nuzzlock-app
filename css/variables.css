@@ -1,0 +1,30 @@
+/* DMG Game Boy palette + 8-bit style */
+:root {
+  --color-bg-dark: #0f380f;
+  --color-bg-mid: #306230;
+  --color-bg-light: #8bac0f;
+  --color-fg: #9bbc0f;
+  --color-fg-dim: #0f380f;
+  --color-border: #306230;
+  --color-shadow: #0f380f;
+
+  --font-game: "Press Start 2P", monospace;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --font-size-sm: 0.75rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+
+  /* Header de todas as telas do pokétch: mesmo tamanho e estilo */
+  --app-header-font-size: 0.65rem;
+  --app-header-margin-bottom: 0.5rem;
+
+  --radius: 0;
+  --border-width: 2px;
+}

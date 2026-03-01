@@ -1,0 +1,86 @@
+/* Botão padrão Pokétch (teal + animação de pressionar) – usado em todas as telas */
+.btn-poketch {
+  --start-teal: #33CCCC;
+  --start-teal-dark: #299999;
+
+  display: inline-flex;
+  padding: 0;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-game);
+  box-shadow: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  position: relative;
+}
+
+.btn-poketch-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--start-teal);
+  color: #1A1A1A;
+  font-size: 0.5rem;
+  text-align: center;
+  border-bottom: 3px solid var(--start-teal-dark);
+  transition: border-width 0.08s ease, padding 0.08s ease, margin 0.08s ease;
+}
+
+.btn-poketch:hover .btn-poketch-face {
+  filter: brightness(1.05);
+}
+
+.btn-poketch:active {
+  transform: translateY(3px);
+}
+
+.btn-poketch:active .btn-poketch-face {
+  border-bottom-width: 0;
+  padding-bottom: calc(var(--space-sm) + 3px);
+  margin-bottom: 0;
+}
+
+@media (min-width: 480px) {
+  .btn-poketch-face {
+    font-size: 0.55rem;
+  }
+}
+
+.btn {
+  font-family: var(--font-game);
+  font-size: var(--font-size-sm);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  background-color: var(--color-bg-mid);
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--color-bg-light);
+  color: var(--color-bg-dark);
+  outline: none;
+}
+
+.btn:active {
+  background-color: var(--color-fg);
+  color: var(--color-bg-dark);
+}
+
+.btn--primary {
+  background-color: var(--color-bg-light);
+  color: var(--color-bg-dark);
+}
+
+.btn--primary:hover,
+.btn--primary:focus {
+  background-color: var(--color-fg);
+  color: var(--color-bg-dark);
+}
